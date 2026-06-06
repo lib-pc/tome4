@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Tome 4 — Les infractions et sanctions | AfriLire</title>
+<meta name="description" content="Guide pratique du Code du Numérique béninois. Lecture 100% gratuite. PDF 900 XOF."/>
+<meta property="og:title" content="Vendre en ligne au Bénin sans se faire arrêter — Tome 4"/>
+<meta property="og:description" content="Lecture 100% gratuite. PDF 900 XOF. Guide du Code du Numérique béninois."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --v:#1D9E75;--vd:#0F6E56;--vl:#E1F5EE;--vxl:#F0FBF7;
+  --j:#EF9F27;--jd:#854F0B;--jl:#FAEEDA;
+  --r:#D85A30;--rd:#993C1D;--rl:#FAECE7;
+  --g9:#2C2C2A;--g7:#444441;--g5:#5F5E5A;--g4:#888780;--g2:#D3D1C7;--g1:#F1EFE8;--g0:#F8F7F2;
+  --ink:#1C1409;--paper:#FFFDF8;--cream:#F5F0E8;
+  --serif:'Playfair Display',Georgia,serif;
+  --body:'DM Sans',sans-serif;
+  --mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;overflow-x:hidden}
+button,input{font-family:inherit}
+a{color:inherit;text-decoration:none}
+
+/* FLAG */
+.flag{display:flex;height:5px;overflow:hidden}
+.flag div:nth-child(1){background:var(--v);flex:1}
+.flag div:nth-child(2){background:var(--j);flex:2}
+.flag div:nth-child(3){background:var(--r);flex:2}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s,transform .55s}
+.reveal.vis{opacity:1;transform:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes floatBook{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(-1.5deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes badgePop{0%,100%{transform:scale(1) rotate(-5deg)}50%{transform:scale(1.07) rotate(-3deg)}}
+
+/* VIEWS */
+.view{display:none;flex-direction:column;min-height:100vh}
+.view.active{display:flex}
+
+/* ════ NAV ════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.8rem 2.5rem;
+  background:rgba(255,253,248,.93);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--g2);transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.07)}
+.nav-brand{
+  font-family:var(--serif);font-size:.95rem;font-weight:700;color:var(--jd);
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+}
+.nav-logo{width:28px;height:28px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:transparent}
+.nav-logo img{width:28px;height:28px;border-radius:50%;display:block;object-fit:cover}
+.nl-v{display:none}.nl-j{display:none}.nl-r{display:none}
+.nav-right{display:flex;align-items:center;gap:.6rem}
+.btn-nav{background:var(--v);color:#fff;border:none;border-radius:2px;padding:.42rem 1rem;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .15s;letter-spacing:.02em}
+.btn-nav:hover{background:var(--vd)}
+.btn-nav-j{background:var(--jd)}
+.btn-nav-j:hover{background:var(--g9)}
+.btn-nav-ghost{background:transparent;color:var(--g5);border:1px solid var(--g2)}
+.btn-nav-ghost:hover{background:var(--g1);color:var(--g7)}
+#nav-user-area{display:flex;align-items:center;gap:.4rem;margin-left:.2rem}
+
+/* FREE BANNER */
+.free-banner{
+  background:var(--vl);border-bottom:1px solid rgba(29,158,117,.15);
+  padding:.85rem 5rem;display:flex;align-items:center;
+  justify-content:center;gap:2rem;flex-wrap:wrap;
+}
+.free-banner p{font-size:.88rem;color:var(--vd)}
+
+/* ════ HERO ════ */
+#view-landing{padding-top:64px}
+.hero{
+  min-height:88vh;display:grid;
+  grid-template-columns:1.1fr .9fr;
+}
+.hero-text{
+  padding:4.5rem 3rem 3.5rem 5rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--vl);color:var(--v);border-radius:20px;
+  padding:.28rem .9rem;font-family:var(--mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.3rem;
+  animation:fadeUp .6s .1s both;width:fit-content;
+}
+.hero-title{
+  font-family:var(--serif);font-size:clamp(2.6rem,4.2vw,4.6rem);
+  font-weight:900;line-height:1.05;margin-bottom:.35rem;
+  animation:fadeUp .6s .2s both;letter-spacing:-.02em;
+}
+.hero-title .acc{color:var(--jd)}
+.hero-tome{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--jd);margin-bottom:1.2rem;
+  animation:fadeUp .6s .3s both;
+}
+.hero-desc{
+  font-size:.97rem;color:var(--g5);max-width:420px;margin-bottom:2rem;
+  line-height:1.85;animation:fadeUp .6s .4s both;
+}
+.hero-actions{
+  display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.4rem;
+  animation:fadeUp .6s .5s both;
+}
+.hero-proof{
+  display:flex;align-items:center;gap:.6rem;font-size:.78rem;
+  color:var(--g4);animation:fadeUp .6s .6s both;flex-wrap:wrap;
+}
+.hero-proof .dot{width:4px;height:4px;border-radius:50%;background:var(--g2)}
+
+/* BTNS */
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.8rem 1.65rem;border-radius:3px;
+  font-family:var(--serif);font-size:.95rem;font-weight:700;
+  border:none;cursor:pointer;transition:all .2s;text-decoration:none;
+  white-space:nowrap;letter-spacing:.02em;
+}
+.btn-primary{background:var(--v);color:#fff;box-shadow:0 2px 12px rgba(29,158,117,.25)}
+.btn-primary:hover{background:var(--vd);box-shadow:0 4px 20px rgba(29,158,117,.35);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--v);border:1.5px solid var(--v)}
+.btn-ghost:hover{background:var(--vl)}
+.btn-amber{background:var(--jd);color:var(--jl);box-shadow:0 2px 12px rgba(133,79,11,.2)}
+.btn-amber:hover{background:var(--g9);transform:translateY(-1px)}
+.btn-cafe{background:var(--r);color:#fff;box-shadow:0 2px 12px rgba(216,90,48,.2)}
+.btn-cafe:hover{background:var(--rd);transform:translateY(-1px)}
+.btn-sm{padding:.48rem .95rem;font-size:.82rem}
+.btn-lg{padding:1rem 2.1rem;font-size:1.02rem}
+.btn-block{width:100%;justify-content:center}
+
+/* HERO VISUAL */
+.hero-visual{
+  background:linear-gradient(150deg,#051a0e,var(--vd) 55%,#052e17);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-pattern{
+  position:absolute;inset:0;opacity:.05;
+  background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);
+  background-size:22px 22px;
+}
+.hero-glow{
+  position:absolute;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(239,159,39,.1),transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.book{position:relative;z-index:2;animation:floatBook 4s ease-in-out infinite}
+.book-body{
+  width:190px;background:#061a0e;
+  border-radius:3px 8px 8px 3px;
+  box-shadow:-8px 10px 44px rgba(0,0,0,.6),inset -2px 0 6px rgba(0,0,0,.4);
+  padding:1.5rem 1.3rem;display:flex;flex-direction:column;gap:.65rem;
+  position:relative;
+}
+.book-title{font-family:var(--serif);font-size:1.3rem;font-weight:900;color:#fff;line-height:1.1}
+.book-title span{color:var(--j)}
+.book-tome{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;color:rgba(255,255,255,.35);text-transform:uppercase}
+.book-sub{font-size:.64rem;font-style:italic;color:rgba(255,255,255,.35);line-height:1.5;border-top:1px solid rgba(255,255,255,.08);padding-top:.55rem}
+.book-free{
+  background:var(--v);color:#fff;font-family:var(--mono);font-size:.56rem;
+  letter-spacing:.08em;text-transform:uppercase;padding:.16rem .48rem;
+  border-radius:2px;width:fit-content;
+}
+.book-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;
+  margin-top:.3rem;
+}
+.bstat{background:rgba(0,0,0,.3);padding:7px 5px;text-align:center}
+.bstat-v{font-family:var(--serif);font-size:1.1rem;font-weight:900;color:var(--j);display:block;line-height:1}
+.bstat-l{font-size:.54rem;color:rgba(255,255,255,.3);display:block;margin-top:2px;line-height:1.2;font-family:var(--mono)}
+/* Badge GRATUIT */
+.book-badge{
+  position:absolute;top:-12px;right:-12px;
+  width:52px;height:52px;border-radius:50%;
+  background:var(--v);box-shadow:0 3px 12px rgba(29,158,117,.4);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  animation:badgePop 4s ease-in-out infinite;z-index:3;
+}
+.book-badge span:first-child{font-size:8px;font-weight:700;color:#fff;letter-spacing:.04em;line-height:1}
+.book-badge span:last-child{font-size:7px;color:rgba(255,255,255,.8);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+
+/* STATS */
+.stats{background:var(--ink);display:grid;grid-template-columns:repeat(5,1fr)}
+.stat{padding:1.8rem 1.2rem;text-align:center;border-right:1px solid rgba(255,255,255,.06)}
+.stat:last-child{border-right:none}
+.stat-v{font-family:var(--serif);font-size:2rem;font-weight:900;color:var(--j);line-height:1;margin-bottom:.25rem;letter-spacing:-.02em}
+.stat-l{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+
+/* HOW */
+.how{padding:5rem;background:var(--paper)}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;max-width:840px;margin:0 auto}
+.how-card{text-align:center;padding:2rem 1.5rem;border:1px solid var(--g2);border-radius:4px;background:#fff;transition:box-shadow .2s}
+.how-card:hover{box-shadow:0 5px 22px rgba(0,0,0,.07)}
+.how-step{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--g4);margin-bottom:.4rem}
+.how-ttl{font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--ink);margin-bottom:.4rem}
+.how-dsc{font-size:.85rem;color:var(--g5);line-height:1.65}
+.how-pr{display:inline-block;margin-top:.75rem;font-family:var(--mono);font-size:.8rem;font-weight:700;padding:.26rem .72rem;border-radius:20px}
+.pr-vert{background:var(--vl);color:var(--vd)}
+.pr-rouge{background:var(--rl);color:var(--rd)}
+.pr-jaune{background:var(--jl);color:var(--jd)}
+/* HOW card top stripe */
+.how-card{position:relative;overflow:hidden}
+.how-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.how-v::before{background:var(--v)}
+.how-j::before{background:var(--j)}
+.how-r::before{background:var(--r)}
+
+/* CHAPS */
+.chaps{padding:5rem;background:var(--cream)}
+.chap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--g2);border:1px solid var(--g2);margin-top:2.2rem}
+.chap-card{background:var(--paper);padding:1.4rem 1.7rem;transition:all .15s;cursor:default}
+.chap-card:hover{background:#fff;box-shadow:inset 3px 0 0 var(--v)}
+.chap-num{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--g4);margin-bottom:.28rem}
+.chap-name{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.35rem;line-height:1.3}
+.chap-desc{font-size:.83rem;color:var(--g5);line-height:1.6}
+.free-pill{display:inline-block;margin-top:.55rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;padding:.14rem .5rem;border-radius:20px;background:var(--vl);color:var(--vd)}
+
+/* QUOTE */
+.quote{background:var(--vd);padding:4rem 5rem;text-align:center;position:relative;overflow:hidden}
+.quote::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 0,transparent 50%);background-size:24px 24px}
+.quote-t{font-family:var(--serif);font-size:clamp(1.15rem,2.4vw,1.75rem);font-style:italic;color:#fff;line-height:1.55;max-width:720px;margin:0 auto .8rem;position:relative;z-index:1}
+.quote-s{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);position:relative;z-index:1}
+
+/* DL SECTION */
+.dl-section{padding:5rem;background:var(--jl);border-top:1px solid rgba(133,79,11,.12)}
+.dl-card{max-width:660px;margin:0 auto;background:#fff;border:1px solid rgba(133,79,11,.18);border-radius:6px;padding:2.1rem;box-shadow:0 4px 20px rgba(133,79,11,.08);display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+.dl-info h2{font-family:var(--serif);font-size:1.38rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+.dl-info p{font-size:.88rem;color:var(--g5);line-height:1.7;margin-bottom:.85rem}
+.dl-feats{list-style:none;margin-bottom:1.1rem}
+.dl-feats li{font-size:.82rem;padding:.25rem 0;display:flex;align-items:center;gap:.45rem}
+.dl-feats li::before{content:'✓';color:var(--j);font-weight:700;flex-shrink:0}
+.dl-price-box{text-align:center;flex-shrink:0}
+.dl-price{font-family:var(--serif);font-size:2.9rem;font-weight:900;color:var(--jd);line-height:1;letter-spacing:-.03em}
+.dl-curr{font-size:.88rem;color:var(--g5)}
+.dl-lbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--g4);margin-bottom:.9rem}
+.drm-chip{display:inline-flex;align-items:center;gap:.28rem;font-family:var(--mono);font-size:.6rem;background:var(--jl);color:var(--jd);padding:.16rem .52rem;border-radius:20px;margin-top:.45rem}
+
+/* CAFÉ SECTION */
+.cafe-sec{padding:5rem;background:var(--ink);text-align:center}
+.cafe-ttl{font-family:var(--serif);font-size:clamp(1.5rem,2.5vw,2.2rem);font-weight:700;color:#fff;margin-bottom:.45rem;line-height:1.2}
+.cafe-sub{font-size:.93rem;color:rgba(255,255,255,.45);max-width:490px;margin:0 auto 2.1rem;line-height:1.82}
+.cafe-amts{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.c-amt{
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1);color:#fff;
+  border-radius:4px;padding:.68rem 1.25rem;cursor:pointer;transition:all .2s;
+  font-family:var(--serif);font-size:.9rem;font-weight:600;
+}
+.c-amt:hover,.c-amt.sel{background:var(--r);border-color:var(--r)}
+.c-lbl{display:block;font-size:.62rem;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.12rem}
+.c-amt.sel .c-lbl,.c-amt:hover .c-lbl{color:rgba(255,255,255,.7)}
+.cafe-note{font-size:.73rem;color:rgba(255,255,255,.22);margin-top:.75rem;font-style:italic}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.42);padding:3rem 5rem;border-top:1px solid rgba(255,255,255,.06)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2rem}
+.footer-brand{font-family:var(--serif);font-size:1rem;font-weight:700;color:#fff;margin-bottom:.45rem}
+.footer-sub{font-size:.76rem;line-height:1.75}
+.fcol-ttl{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:.65rem}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:.28rem}
+.flinks a,.flinks button{font-size:.76rem;color:rgba(255,255,255,.4);background:none;border:none;cursor:pointer;text-align:left;transition:color .15s;padding:0;font-family:var(--body)}
+.flinks a:hover,.flinks button:hover{color:var(--j)}
+.footer-bot{border-top:1px solid rgba(255,255,255,.05);padding-top:1rem;display:flex;justify-content:space-between;align-items:center;font-size:.72rem}
+
+/* ════ READER ════ */
+#view-reader{padding-top:64px;flex-direction:row !important}
+.sidebar{
+  width:222px;background:var(--cream);border-right:1px solid var(--g2);
+  overflow-y:auto;flex-shrink:0;position:sticky;top:64px;
+  height:calc(100vh - 64px);display:flex;flex-direction:column;
+}
+.sb-header{padding:1rem 1.1rem .75rem;border-bottom:1px solid var(--g2)}
+.sb-book{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--ink);line-height:1.3}
+.sb-free{font-family:var(--mono);font-size:.56rem;color:var(--v);margin-top:.22rem;letter-spacing:.06em}
+.sb-lbl{font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--g4);padding:.6rem 1.1rem .25rem;display:block}
+.toc-btn{
+  display:block;width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:.5rem 1.1rem;font-family:var(--body);font-size:.82rem;color:var(--ink);
+  border-left:3px solid transparent;transition:all .12s;line-height:1.3;
+}
+.toc-btn:hover{background:var(--g1)}
+.toc-btn.active{background:var(--vxl);border-left-color:var(--v);color:var(--vd);font-weight:600}
+.toc-n{display:block;font-family:var(--mono);font-size:.56rem;letter-spacing:.06em;color:var(--g4);margin-bottom:.08rem}
+.sb-cafe{margin-top:auto;padding:.8rem 1.1rem;border-top:1px solid var(--g2)}
+.sb-cafe-box{background:var(--rl);border:1px solid rgba(216,90,48,.14);border-radius:4px;padding:.8rem;text-align:center}
+.sb-cafe-box p{font-size:.74rem;color:var(--rd);line-height:1.5;margin-bottom:.45rem}
+.sb-cafe-box button{background:var(--r);color:#fff;border:none;border-radius:3px;padding:.42rem .78rem;font-size:.74rem;font-weight:600;cursor:pointer;width:100%;font-family:var(--body)}
+.reading{flex:1;overflow-y:auto;background:var(--paper);height:calc(100vh - 64px);display:flex;flex-direction:column}
+.prog-wrap{height:2px;background:var(--g2);flex-shrink:0}
+.prog-fill{height:100%;background:var(--v);transition:width .25s;width:0;border-radius:0 2px 2px 0}
+.ri{max-width:600px;margin:0 auto;padding:2.5rem 2rem 1rem;flex:1}
+.r-eyebrow{font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--v);margin-bottom:.3rem}
+.r-title{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;line-height:1.2}
+.r-div{height:3px;background:linear-gradient(90deg,var(--v),var(--j),var(--r));width:40px;margin-bottom:1.4rem;border-radius:1px}
+.r-body p{font-size:.97rem;line-height:1.9;color:var(--ink);margin-bottom:.92rem}
+/* blocs spéciaux dans le reader */
+.r-body .law-blk{background:var(--jl);border:1px solid rgba(239,159,39,.3);border-left:4px solid var(--j);padding:.85rem 1rem;margin:1.3rem 0;border-radius:0 4px 4px 0}
+.r-body .law-ref{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--jd);margin-bottom:.4rem}
+.r-body .law-blk blockquote{font-family:var(--serif);font-style:italic;font-size:.96rem;color:var(--jd);line-height:1.8}
+.r-body .ex-blk{background:var(--vl);border:1px solid rgba(29,158,117,.2);border-left:4px solid var(--v);padding:.85rem 1rem;margin:1.2rem 0;border-radius:0 4px 4px 0}
+.r-body .ex-ref{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--vd);margin-bottom:.4rem}
+.r-body .ex-blk p{font-size:.9rem;color:var(--g7);margin-bottom:.4rem}
+.r-body .ex-blk p:last-child{margin-bottom:0}
+.r-body .warn-blk{background:var(--rl);border:1px solid rgba(216,90,48,.25);border-left:4px solid var(--r);padding:.85rem 1rem;margin:1.2rem 0;border-radius:0 4px 4px 0}
+.r-body .warn-ref{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rd);margin-bottom:.4rem}
+.r-body .peine{font-family:var(--serif);font-weight:700;font-size:1.05rem;color:var(--rd);display:block;margin-bottom:.4rem;line-height:1.45}
+.r-body .warn-blk p{font-size:.9rem;color:var(--g7);margin-bottom:.4rem}
+.r-body .warn-blk p:last-child{margin-bottom:0}
+.r-body .retenir{background:var(--g0);border:1px solid var(--g2);border-left:4px solid var(--v);padding:.85rem 1rem;margin:1.5rem 0;border-radius:0 4px 4px 0}
+.r-body .ret-lbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--v);margin-bottom:.5rem}
+.r-body .ret-item{font-size:.9rem;color:var(--g7);padding:.32rem 0 .32rem 1rem;position:relative;border-bottom:1px solid var(--g2)}
+.r-body .ret-item:last-child{border-bottom:none}
+.r-body .ret-item::before{content:'✓';position:absolute;left:0;color:var(--v);font-weight:700}
+.r-body .alist{list-style:none;padding:0;margin:.5rem 0 1rem}
+.r-body .alist li{padding:.4rem 0 .4rem 1.2rem;position:relative;font-size:.94rem;color:var(--ink);border-bottom:1px solid var(--g1);line-height:1.7}
+.r-body .alist li:last-child{border-bottom:none}
+.r-body .alist li::before{content:'—';position:absolute;left:0;color:var(--j);font-weight:700}
+.r-body .auth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:1rem 0 1.2rem}
+.r-body .auth-card{background:#fff;border:1px solid var(--g2);padding:12px 14px 10px;border-radius:4px;position:relative;overflow:hidden}
+.r-body .auth-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.r-body .auth-v::before{background:var(--v)}
+.r-body .auth-j::before{background:var(--j)}
+.r-body .auth-r::before{background:var(--r)}
+.r-body .auth-name{font-size:.9rem;font-weight:700;color:var(--jd);margin-bottom:2px}
+.r-body .auth-full{font-size:.72rem;color:var(--g4);margin-bottom:6px;line-height:1.35}
+.r-body .auth-role{font-size:.82rem;color:var(--g7);line-height:1.6}
+/* inline widgets reader */
+.w-cafe{background:linear-gradient(135deg,var(--rl),#fff);border:1.5px solid rgba(216,90,48,.18);border-radius:6px;padding:1.3rem 1.5rem;margin:1.6rem 0;display:flex;align-items:center;gap:1.2rem}
+.w-cafe .wt{flex:1}
+.w-cafe .wt h4{font-family:var(--serif);font-size:.93rem;font-weight:700;color:var(--rd);margin-bottom:.2rem}
+.w-cafe .wt p{font-size:.78rem;color:var(--g5);line-height:1.5;margin:0}
+.w-cafe .wa{display:flex;flex-direction:column;gap:.32rem;flex-shrink:0}
+.w-dl{background:linear-gradient(135deg,var(--jl),#fff);border:1.5px solid rgba(133,79,11,.2);border-radius:6px;padding:1.3rem 1.5rem;margin:1.3rem 0;display:flex;align-items:center;gap:1.2rem}
+.w-dl .wt{flex:1}
+.w-dl .wt h4{font-family:var(--serif);font-size:.93rem;font-weight:700;color:var(--jd);margin-bottom:.2rem}
+.w-dl .wt p{font-size:.78rem;color:var(--g5);line-height:1.5;margin:0}
+.wm{background:var(--g1);padding:.35rem 2rem;font-family:var(--mono);font-size:.58rem;color:var(--g4);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;border-top:1px solid var(--g2)}
+.r-nav{padding:1rem 0 .45rem;display:flex;justify-content:space-between;align-items:center;margin-top:1.3rem}
+
+/* ════ MODAL ════ */
+.modal{display:none;position:fixed;inset:0;z-index:500;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.modal-bg{position:absolute;inset:0;background:rgba(10,10,10,.6);backdrop-filter:blur(6px)}
+.modal-box{position:relative;z-index:1;background:var(--paper);border-radius:8px;max-width:430px;width:94%;padding:2rem;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:fadeUp .3s both;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:.8rem;right:.8rem;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--g4);width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:3px;transition:background .15s}
+.modal-close:hover{background:var(--g1)}
+.modal-title{font-family:var(--serif);font-size:1.22rem;font-weight:700;color:var(--ink);margin-bottom:.2rem}
+.modal-sub{font-size:.82rem;color:var(--g5);margin-bottom:1.25rem;line-height:1.55}
+.coffee-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.52rem;margin-bottom:1rem}
+.cb{background:var(--rl);border:1.5px solid rgba(216,90,48,.15);border-radius:4px;padding:.72rem;cursor:pointer;text-align:center;transition:all .18s}
+.cb:hover,.cb.sel{background:var(--r);border-color:var(--r);color:#fff}
+.cb .cl{display:block;font-size:.62rem;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rd);margin-bottom:.16rem}
+.cb.sel .cl,.cb:hover .cl{color:rgba(255,255,255,.75)}
+.cb .ca{font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--ink)}
+.cb.sel .ca,.cb:hover .ca{color:#fff}
+.pay-opt{display:flex;align-items:center;gap:.8rem;padding:.78rem .95rem;background:#fff;border:1.5px solid var(--g2);border-radius:4px;text-decoration:none;transition:border-color .18s;margin-bottom:.45rem;cursor:pointer;width:100%;text-align:left}
+.pay-opt:hover{border-color:var(--v)}
+.pay-ic{width:34px;height:34px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.62rem;font-weight:700;font-family:var(--mono);color:#fff}
+.pay-nm{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--ink)}
+.pay-dc{font-size:.7rem;color:var(--g5)}
+.mi-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--g4);margin-bottom:.65rem;display:block}
+.mi-input{width:100%;padding:.68rem .85rem;border:1.5px solid var(--g2);border-radius:3px;font-size:.9rem;font-family:var(--body);background:#fff;color:var(--ink);outline:none;transition:border-color .18s;margin-bottom:.75rem}
+.mi-input:focus{border-color:var(--v)}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:.62rem 1.15rem;border-radius:4px;font-family:var(--mono);font-size:.73rem;z-index:1000;transition:transform .28s;white-space:nowrap;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* GATE */
+.gate-overlay{position:fixed;inset:0;z-index:300;background:rgba(10,10,10,.52);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:1rem}
+.gate-box{background:var(--paper);border-radius:8px;max-width:390px;width:100%;padding:2.1rem 1.9rem;box-shadow:0 24px 56px rgba(0,0,0,.28);animation:fadeUp .32s both}
+.gate-title{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:.22rem}
+.gate-sub{font-size:.86rem;color:var(--g5);line-height:1.6;margin-bottom:1.3rem}
+.gate-benefits{display:flex;flex-direction:column;gap:.28rem;margin-bottom:1.1rem}
+.gate-benefit{display:flex;align-items:center;gap:.45rem;font-size:.8rem;color:var(--g5)}
+.gate-benefit::before{content:'✓';color:var(--v);font-weight:700;flex-shrink:0}
+.gate-skip{display:block;text-align:center;font-size:.76rem;color:var(--g5);cursor:pointer;margin-top:.55rem;font-family:var(--mono);letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px;background:none;border:none;width:100%}
+.gate-skip:hover{color:var(--v)}
+
+/* BOTTOM NAV MOBILE */
+.bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:150;
+  background:rgba(255,253,248,.97);backdrop-filter:blur(16px);
+  border-top:1px solid var(--g2);
+  grid-template-columns:repeat(3,1fr);height:60px;
+  box-shadow:0 -3px 18px rgba(0,0,0,.06);
+}
+.bottom-nav::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--v) 20%,var(--j) 60%,var(--r) 100%)}
+.bn-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;background:none;border:none;cursor:pointer;padding:.4rem;
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--g4);transition:color .15s;position:relative;
+}
+.bn-btn:hover,.bn-btn.active-bn{color:var(--v)}
+.bn-btn svg{width:20px;height:20px;flex-shrink:0}
+.bn-btn::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:24px;height:3px;border-radius:0 0 2px 2px;background:var(--v);opacity:0;transition:opacity .15s}
+.bn-btn.active-bn::after{opacity:1}
+
+/* INFO BANNER */
+.info-banner{
+  display:none;background:var(--vl);border-bottom:1px solid rgba(29,158,117,.15);
+  padding:.85rem 1.5rem;text-align:center;font-size:.85rem;color:var(--vd);line-height:1.6;
+}
+
+/* ════ RESPONSIVE ════ */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-visual{min-height:300px;order:-1}
+  .hero-text{padding:2.5rem 1.5rem}
+  .hero-actions{flex-direction:column;gap:.55rem}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:1.5rem 1rem}
+  .stat-v{font-size:1.7rem}
+  .how,.chaps,.dl-section,.cafe-sec,.quote{padding:3.5rem 1.5rem}
+  .how-grid{grid-template-columns:1fr;gap:1rem}
+  .chap-grid{grid-template-columns:1fr}
+  .dl-card{grid-template-columns:1fr;text-align:center;gap:1.4rem}
+  .dl-price-box{order:-1;padding-bottom:.9rem;border-bottom:1px solid var(--g2)}
+  footer{padding:2.5rem 1.5rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.5rem}
+  .footer-bot{flex-direction:column;gap:.45rem;text-align:center}
+  nav{padding:.7rem 1.2rem}
+  .btn-nav-j,.btn-nav-ghost{display:none}
+  #view-reader{flex-direction:column !important}
+  .sidebar{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--g2);max-height:220px}
+  .reading{height:auto;min-height:60vh}
+  .ri{padding:1.5rem 1.2rem}
+  .free-banner{padding:.7rem 1.5rem;flex-direction:column;gap:.2rem;text-align:center}
+  .bottom-nav{display:grid}
+  body{padding-bottom:60px}
+  nav .btn-nav{display:none}
+  .info-banner{display:block}
+}
+@media(max-width:640px){
+  nav{padding:.65rem 1rem}
+  .hero-text{padding:2rem 1.1rem}
+  .hero-title{font-size:2.4rem}
+  .how,.chaps,.dl-section,.cafe-sec,.quote{padding:3rem 1.1rem}
+  .coffee-grid{grid-template-columns:1fr}
+  .cafe-amts{flex-direction:column;align-items:center}
+  .c-amt{width:240px}
+  footer{padding:2rem 1.1rem 4.5rem}
+  .r-body .auth-grid{grid-template-columns:1fr}
+  .w-cafe,.w-dl{flex-direction:column;gap:.8rem}
+  .w-cafe .wa{flex-direction:row;flex-wrap:wrap}
+  .ri{padding:1.2rem 1rem}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:1.2rem .8rem}
+  .stat-v{font-size:1.5rem}
+}
+@media(max-width:380px){
+  .hero-title{font-size:2rem}
+  .modal-box{padding:1.5rem 1.2rem}
+  .gate-box{padding:1.7rem 1.3rem}
+}
+</style>
+</head>
+<body>
+
+<!-- INFO BANNER MOBILE (remplace la free-banner sur mobile) -->
+<div class="info-banner" id="info-banner">
+  <strong>Lecture 100 % gratuite</strong> — Tome 4 complet, sans inscription, sans carte bancaire<br>
+  Téléchargement PDF — 900 XOF &middot; Café — montant libre
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand" onclick="goLanding()">
+    <div class="nav-logo">
+      <img src="data:image/png;base64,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" alt="AfriLire" width="28" height="28"/>
+    </div>
+    AfriLire &mdash; Bénin
+  </div>
+  <div class="nav-right">
+    <button class="btn-nav" onclick="startReading()">Lire gratuitement</button>
+    <button class="btn-nav btn-nav-j" onclick="openDlModal()">Télécharger &mdash; 900 XOF</button>
+    <button class="btn-nav btn-nav-ghost" onclick="openCafeModal()">Offrir un café</button>
+    <div id="nav-user-area"></div>
+  </div>
+</nav>
+
+<!-- ════ MODAL BIENVENUE ════ -->
+<div class="modal" id="welcome-modal">
+  <div class="modal-bg" onclick="skipConnect()"></div>
+  <div class="modal-box">
+    <div class="flag" style="margin-bottom:1rem"><div></div><div></div><div></div></div>
+    <h3 class="modal-title">Bienvenue !</h3>
+    <p class="modal-sub">Laissez votre email pour recevoir les mises à jour du tome — ou lisez directement, c'est entièrement gratuit.</p>
+    <label class="mi-label">Prénom (optionnel)</label>
+    <input type="text" id="welcome-name" class="mi-input" placeholder="Votre prénom"/>
+    <label class="mi-label">Email</label>
+    <input type="email" id="welcome-email" class="mi-input" placeholder="votre@email.com" onkeydown="if(event.key==='Enter')connectReader()"/>
+    <p id="welcome-err" style="font-size:.73rem;color:var(--r);margin-top:-.5rem;margin-bottom:.6rem;min-height:1em"></p>
+    <button class="btn btn-primary btn-block" id="btn-welcome-connect" onclick="connectReader()" style="margin-bottom:.55rem">Me connecter et lire</button>
+    <button onclick="skipConnect()" style="width:100%;background:none;border:none;cursor:pointer;font-size:.83rem;color:var(--g5);font-family:var(--body);padding:.45rem;transition:color .15s" onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--g5)'">Lire directement sans compte</button>
+    <p style="font-size:.7rem;color:var(--g4);text-align:center;margin-top:.65rem;line-height:1.5">Aucun mot de passe &middot; Aucun spam &middot; Juste les actualités du tome</p>
+  </div>
+</div>
+
+<!-- ════ LANDING ════ -->
+<div id="view-landing" class="view">
+
+  <div class="free-banner">
+    <p><strong>Lecture 100 % gratuite</strong> + 3 chapitres complets, sans inscription, sans carte bancaire</p>
+    <p style="color:var(--vd)">Téléchargement PDF — 900 XOF &nbsp;&middot;&nbsp; Café — montant libre</p>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-pill">Lecture entièrement gratuite</div>
+      <h1 class="hero-title">Tu es vendeur<br>en ligne.<br><span class="acc">La loi aussi<br>le sait.</span></h1>
+      <p class="hero-tome">Tome 4 sur 5 — Les infractions</p>
+      <p class="hero-desc">Le tableau complet des infractions du Livre VI du Code du Numérique. Fraude informatique, usurpation, contrefaçon, fraude carte. Les peines exactes. Et si c’est toi la victime : comment agir.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="startReading()">Lire le Tome 4 &mdash; Gratuit</button>
+        <button class="btn btn-ghost btn-lg" onclick="openDlModal()">Télécharger le PDF &mdash; 900 XOF</button>
+      </div>
+      <div class="hero-proof">
+        <span>Guide béninois</span><span class="dot"></span>
+        <span>Articles cités et vérifiés</span><span class="dot"></span>
+        <span>Accès immédiat</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-pattern"></div>
+      <div class="hero-glow"></div>
+      <div class="book">
+        <div class="book-body">
+          <div class="flag" style="margin-bottom:.2rem"><div></div><div></div><div></div></div>
+          <div class="book-title">VENDRE EN LIGNE<br><span>sans se faire<br>arrêter</span></div>
+          <div class="book-tome">Tome 4 sur 5 — Les infractions</div>
+          <div class="book-sub">Cybercriminalité · Livre VI · Arts. 500-537</div>
+          <div class="book-free">Lecture gratuite</div>
+          <div class="book-stats">
+            <div class="bstat"><span class="bstat-v">10ans</span><span class="bstat-l">fraude
+inform.</span></div>
+<div class="bstat"><span class="bstat-v">100M</span><span class="bstat-l">FCFA
+max</span></div>
+<div class="bstat"><span class="bstat-v">8ans</span><span class="bstat-l">fraude
+carte</span></div>
+<div class="bstat"><span class="bstat-v">CRIET</span><span class="bstat-l">juridiction
+comp.</span></div>
+          </div>
+          <div class="flag" style="margin-top:.2rem"><div></div><div></div><div></div></div>
+        </div>
+        <div class="book-badge"><span>GRATUIT</span><span>en ligne</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+<div class="stat reveal"><div class="stat-v">10 ans</div><div class="stat-l">prison max — fraude informatique (Art. 513)</div></div>
+<div class="stat reveal"><div class="stat-v">100 M</div><div class="stat-l">FCFA amende max — détournement (Art. 516)</div></div>
+<div class="stat reveal"><div class="stat-v">8 ans</div><div class="stat-l">prison max — fraude carte (Art. 526)</div></div>
+<div class="stat reveal"><div class="stat-v">2 ans</div><div class="stat-l">prison max — contrefaçon marque (Art. 533)</div></div>
+<div class="stat reveal"><div class="stat-v">CRIET</div><div class="stat-l">juridiction pour toutes ces infractions</div></div>
+  </div>
+
+  <!-- HOW -->
+  <section class="how" id="how">
+    <div style="max-width:840px;margin:0 auto;text-align:center">
+      <span class="reveal" style="display:block;margin-bottom:.65rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--v)">Comment ça marche</span>
+      <h2 class="reveal" style="font-family:var(--serif);font-size:clamp(1.65rem,3vw,2.4rem);font-weight:700;margin-bottom:2.3rem;line-height:1.15">Trois façons d'accéder au Tome 4</h2>
+      <div class="how-grid">
+        <div class="how-card how-v reveal">
+          <p class="how-step">Option 1 &middot; Gratuit</p>
+          <h3 class="how-ttl">Lire en ligne</h3>
+          <p class="how-dsc">Accès immédiat au tome complet. Sans inscription, sans carte bancaire, sans conditions. Pour toujours.</p>
+          <span class="how-pr pr-vert">100 % gratuit</span>
+        </div>
+        <div class="how-card how-j reveal" style="transition-delay:.09s">
+          <p class="how-step">Option 2 &middot; Volontaire</p>
+          <h3 class="how-ttl">Offrir un café</h3>
+          <p class="how-dsc">Si ce guide vous apporte de la valeur, soutenez AfriLire avec le montant de votre choix. Aucune obligation.</p>
+          <span class="how-pr pr-jaune">500 &middot; 1 000 &middot; 2 000 XOF</span>
+        </div>
+        <div class="how-card how-r reveal" style="transition-delay:.18s">
+          <p class="how-step">Option 3 &middot; PDF</p>
+          <h3 class="how-ttl">Télécharger le PDF</h3>
+          <p class="how-dsc">Pour lire hors connexion, garder une copie personnelle ou offrir le tome à un proche. Format A5 typographié.</p>
+          <span class="how-pr pr-rouge">900 XOF</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPS -->
+  <section class="chaps" id="sommaire">
+    <div style="max-width:920px;margin:0 auto">
+      <span class="reveal" style="display:block;margin-bottom:.55rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--jd)">Contenu du Tome 4</span>
+      <h2 class="reveal" style="font-family:var(--serif);font-size:clamp(1.65rem,3vw,2.4rem);font-weight:700;line-height:1.15">3 parties. Tout est gratuit.</h2>
+      <p class="reveal" style="font-size:.93rem;color:var(--g5);margin-bottom:0">Chaque section est librement accessible. Chaque article de loi est cité.</p>
+      <div class="chap-grid reveal">
+        <div class="chap-card"><p class="chap-num">Chapitre 12</p><h3 class="chap-name">Les infractions du Livre VI</h3><p class="chap-desc">Fraude informatique, tromperie, usurpation, détournement, falsification. Peine exacte pour chaque infraction.</p><span class="free-pill">Gratuit</span></div>
+        <div class="chap-card"><p class="chap-num">Chapitre 13</p><h3 class="chap-name">Quand tu es la victime</h3><p class="chap-desc">Fausse preuve MoMo. Fausse page à ton nom. Piratage WhatsApp. Comment agir légalement.</p><span class="free-pill">Gratuit</span></div>
+        <div class="chap-card" style="background:var(--vxl)"><p class="chap-num">Chapitre 14</p><h3 class="chap-name" style="color:var(--vd)">Tableau complet des sanctions</h3><p class="chap-desc">Le récapitulatif de toutes les infractions et peines — à garder comme référence.</p><span class="free-pill">Gratuit</span></div>
+        </div>
+      <div style="text-align:center;margin-top:2.2rem" class="reveal">
+        <button class="btn btn-primary btn-lg" onclick="startReading()">Commencer la lecture</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="quote">
+    <p class="quote-t">« Cinq à dix ans de prison pour une fraude informatique. Dix ans pour un détournement de fonds. Deux ans pour de la contrefaçon. Ces peines ne s'appliquent pas qu'aux grands escrocs — elles s'appliquent à quiconque vend en ligne au Bénin sans respecter les règles. »</p>
+    <p class="quote-s">AfriLire &mdash; Vendre en ligne au Bénin sans se faire arrêter, Tome 4</p>
+  </div>
+
+  <!-- DL SECTION -->
+  <section class="dl-section" id="telecharger">
+    <div style="max-width:700px;margin:0 auto">
+      <div style="text-align:center;margin-bottom:1.9rem" class="reveal">
+        <span style="display:block;margin-bottom:.55rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--jd)">PDF sécurisé</span>
+        <h2 style="font-family:var(--serif);font-size:clamp(1.55rem,2.5vw,2.1rem);font-weight:700">Emportez le Tome 4 avec vous</h2>
+      </div>
+      <div class="dl-card reveal">
+        <div class="dl-info">
+          <h2>Télécharger le PDF complet</h2>
+          <p>Une copie personnelle consultable hors connexion, sur smartphone, tablette et ordinateur.</p>
+          <ul class="dl-feats">
+            <li> + 3 chapitres complets</li>
+            <li>Format A5 typographié, qualité impression</li>
+            <li>Filigrane nominatif DRM — lié à votre achat</li>
+            <li>Accès à vie aux mises à jour</li>
+          </ul>
+          <button class="btn btn-amber btn-sm" onclick="openDlModal()">Obtenir le PDF &mdash; 900 XOF</button>
+        </div>
+        <div class="dl-price-box">
+          <div class="dl-price">900</div>
+          <div class="dl-curr">XOF</div>
+          <div class="dl-lbl" style="margin-top:.3rem">paiement unique &middot; à vie</div>
+          <button class="btn btn-amber btn-sm btn-block" onclick="openDlModal()">Obtenir le PDF</button>
+          <div class="drm-chip">DRM &middot; Non partageable</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAFÉ -->
+  <section class="cafe-sec" id="cafe">
+    <span style="display:block;margin-bottom:.65rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3)">Soutien libre &amp; volontaire</span>
+    <h2 class="cafe-ttl">Ce guide vous a été utile ?<br>Offrez un café à AfriLire</h2>
+    <p class="cafe-sub">Ce tome est gratuit par choix — pour que chaque Béninois puisse accéder à l'information juridique qui le concerne. Si vous estimez qu'il a de la valeur, votre soutien, même symbolique, compte vraiment.</p>
+    <div class="cafe-amts">
+      <div class="c-amt sel" onclick="selectAmt(this,500)"><span class="c-lbl">Un café</span>500 XOF</div>
+      <div class="c-amt" onclick="selectAmt(this,1000)"><span class="c-lbl">Un repas</span>1 000 XOF</div>
+      <div class="c-amt" onclick="selectAmt(this,2000)"><span class="c-lbl">Grand merci</span>2 000 XOF</div>
+      <div class="c-amt" onclick="selectAmt(this,5000)"><span class="c-lbl">Très généreux</span>5 000 XOF</div>
+    </div>
+    <button class="btn btn-cafe btn-lg" onclick="openCafeModal()">Offrir ce montant</button>
+    <p class="cafe-note">100 % volontaire &middot; Aucune obligation &middot; Merci infiniment</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Vendre en ligne au Bénin sans se faire arrêter &mdash; Tome 4</p>
+        <p class="footer-sub">Lecture gratuite &middot; PDF 900 XOF &middot; Café volontaire<br><br>&copy; 2026 AfriLire &mdash; Tous droits réservés &middot; Protégé OAPI<br>Référence : Loi n°2017-20 du 20 avril 2018 portant Code du Numérique en République du Bénin</p>
+      </div>
+      <div>
+        <p class="fcol-ttl">Accès</p>
+        <ul class="flinks">
+          <li><button onclick="startReading()">Lire le Tome 4 &mdash; Gratuit</button></li>
+          <li><button onclick="openDlModal()">Télécharger le PDF</button></li>
+          <li><button onclick="openCafeModal()">Offrir un café</button></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fcol-ttl">AfriLire</p>
+        <ul class="flinks">
+          <li><a href="https://lib-pc.github.io/afrilire">afrilire.github.io</a></li>
+          <li><a href="https://github.com/lib-pc">GitHub : lib-pc</a></li>
+          <li><a href="https://www.facebook.com/share/18hpxbDeaj/">Facebook @afrilire</a></li>
+          <li><a href="https://instagram.com/afrilire">Instagram @afrilire</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p>&copy; 2026 AfriLire. Tous droits réservés. Ce guide est fourni à titre informatif et ne remplace pas un conseil juridique professionnel.</p>
+      <div class="flag" style="width:44px;height:4px;flex-shrink:0"><div></div><div></div><div></div></div>
+    </div>
+  </footer>
+</div><!-- /landing -->
+
+<!-- ════ READER ════ -->
+<div id="view-reader" class="view">
+  <nav class="sidebar" id="sidebar">
+    <div class="sb-header">
+      <div class="flag" style="margin-bottom:.5rem"><div></div><div></div><div></div></div>
+      <p class="sb-book">Vendre en ligne au Bénin<br>sans se faire arrêter<br>Tome 4</p>
+      <p class="sb-free">LECTURE GRATUITE — AfriLire</p>
+      <div id="sb-user" style="margin-top:.2rem"></div>
+    </div>
+    <span class="sb-lbl">Table des matières</span>
+    <div id="toc-list"></div>
+    <div class="sb-cafe">
+      <div class="sb-cafe-box">
+        <p>Ce guide vous plaît ?<br>Soutenez AfriLire</p>
+        <button onclick="openCafeModal()">Offrir un café</button>
+      </div>
+    </div>
+  </nav>
+  <div class="reading" id="reading">
+    <div class="prog-wrap"><div class="prog-fill" id="prog"></div></div>
+    <div class="ri">
+      <div id="ch-content"></div>
+      <div class="r-nav" id="r-nav"></div>
+    </div>
+    <div class="wm">
+      <span>&copy; 2026 AfriLire &mdash; Vendre en ligne au Bénin sans se faire arrêter &middot; Tous droits réservés</span>
+      <span style="color:var(--v);font-weight:700;font-family:var(--mono);font-size:.58rem">LECTURE GRATUITE</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════ MODAL CAFÉ ════ -->
+<div class="modal" id="cafe-modal">
+  <div class="modal-bg" onclick="closeCafeModal()"></div>
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeCafeModal()">&#10005;</button>
+    <div class="flag" style="margin-bottom:1rem"><div></div><div></div><div></div></div>
+    <h3 class="modal-title">Offrir un café</h3>
+    <p class="modal-sub">Choisissez le montant de votre choix. Votre soutien permet à AfriLire de continuer ce travail.</p>
+    <div class="coffee-grid">
+      <button class="cb sel" onclick="selectModalAmt(this,500)"><span class="cl">Un café</span><span class="ca">500 XOF</span></button>
+      <button class="cb" onclick="selectModalAmt(this,1000)"><span class="cl">Un repas</span><span class="ca">1 000 XOF</span></button>
+      <button class="cb" onclick="selectModalAmt(this,2000)"><span class="cl">Grand merci</span><span class="ca">2 000 XOF</span></button>
+      <button class="cb" onclick="selectModalAmt(this,5000)"><span class="cl">Très généreux</span><span class="ca">5 000 XOF</span></button>
+    </div>
+    <label class="mi-label">Recevoir les actualités du tome (optionnel)</label>
+    <input type="email" id="cafe-email" class="mi-input" placeholder="votre@email.com"/>
+    <span class="mi-label">Payer via Selar</span>
+    <button class="pay-opt" id="btn-cafe-selar" onclick="handleCafeClick()">
+      <div class="pay-ic" style="background:#f97316">XOF</div>
+      <div style="flex:1"><div class="pay-nm">Payer via Selar</div><div class="pay-dc">MTN MoMo &middot; Moov &middot; Wave &middot; Orange Money &middot; Carte</div></div>
+      <svg style="margin-left:auto;flex-shrink:0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--v)" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <p style="font-size:.72rem;color:var(--g4);text-align:center;margin-top:.75rem;font-style:italic">Merci du fond du cœur</p>
+  </div>
+</div>
+
+<!-- ════ MODAL DOWNLOAD ════ -->
+<div class="modal" id="dl-modal">
+  <div class="modal-bg" onclick="closeDlModal()"></div>
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeDlModal()">&#10005;</button>
+    <div class="flag" style="margin-bottom:1rem"><div></div><div></div><div></div></div>
+    <h3 class="modal-title">Télécharger le PDF</h3>
+    <p class="modal-sub">PDF complet &middot; Filigrane DRM &middot; 900 XOF &middot; Accès à vie</p>
+    <div style="background:var(--jl);border:1px solid rgba(133,79,11,.18);border-radius:4px;padding:.9rem 1rem;margin-bottom:1rem">
+      <p style="font-size:.83rem;color:var(--ink);line-height:1.65">
+        <strong>Ce que vous obtenez :</strong><br>
+        &#10003;  + 3 chapitres complets<br>
+        &#10003; Articles de loi cités et vérifiés<br>
+        &#10003; Format A5 typographié, qualité impression<br>
+        &#10003; Filigrane nominatif DRM (non partageable)<br>
+        &#10003; Mises à jour incluses à vie
+      </p>
+    </div>
+    <span class="mi-label">Choisir la plateforme &mdash; 900 XOF</span>
+    <button class="pay-opt" id="btn-dl-selar" onclick="handleDlClick()">
+      <div class="pay-ic" style="background:#f97316">XOF</div>
+      <div style="flex:1"><div class="pay-nm">Selar.co &mdash; 900 XOF</div><div class="pay-dc">MTN MoMo &middot; Moov &middot; Wave &middot; Orange Money &middot; Carte</div></div>
+      <svg style="margin-left:auto;flex-shrink:0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--v)" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <div style="background:var(--vl);border-radius:4px;padding:.65rem .88rem;margin-top:.75rem;font-size:.76rem;color:var(--vd);display:flex;gap:.4rem;align-items:flex-start">
+      <span style="flex-shrink:0;font-weight:700">i</span>
+      <span>Après paiement, votre PDF filigranisé est disponible immédiatement dans votre email et votre bibliothèque Selar.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════ GATE EMAIL ════ -->
+<div class="gate-overlay" id="reader-gate" style="display:none">
+  <div class="gate-box">
+    <div class="flag" style="margin-bottom:1.1rem"><div></div><div></div><div></div></div>
+    <h3 class="gate-title">Accéder à la lecture gratuite</h3>
+    <p class="gate-sub">Entrez votre email pour lire le tome complet gratuitement et recevoir les mises à jour.</p>
+    <div class="gate-benefits">
+      <span class="gate-benefit">Accès immédiat aux 3 parties complètes</span>
+      <span class="gate-benefit">Aucun paiement requis</span>
+      <span class="gate-benefit">Notifications des mises à jour</span>
+    </div>
+    <input type="email" id="gate-email" class="mi-input" placeholder="votre@email.com" autocomplete="email" onkeydown="if(event.key==='Enter')submitGate()"/>
+    <button class="btn btn-primary btn-block" onclick="submitGate()">Lire gratuitement</button>
+    <button class="gate-skip" onclick="skipGate()">Continuer sans email</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- BOTTOM NAV MOBILE -->
+<div class="bottom-nav" id="bottom-nav">
+  <button class="bn-btn active-bn" id="bn-home" onclick="bottomNav('landing')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Accueil
+  </button>
+  <button class="bn-btn" id="bn-read" onclick="bottomNav('read')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+    Lire
+  </button>
+  <button class="bn-btn" id="bn-support" onclick="bottomNav('support')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+    Soutenir
+  </button>
+</div>
+
+<script>
+// ════════════════════════════════
+// CONFIG
+// ════════════════════════════════
+const SUPABASE_URL = 'https://pdrtgnnfobznxbsdzkdx.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ITR5v9e4TMQdCnTbcJMo4w_YhuGdat1';
+
+const SELAR = {
+  download: 'https://selar.com/01107y082m', // À remplacer par le lien Tome 4 (fait)
+  cafe: {
+    500:  'https://selar.com/f24f717ac3',
+    1000: 'https://selar.com/1mf1365tu3',
+    2000: 'https://selar.com/75k148mbfb',
+    5000: 'https://selar.com/0a0y71155o'
+  }
+};
+
+const SID = sessionStorage.getItem('_sid') || (()=>{
+  const id = ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+  sessionStorage.setItem('_sid',id); return id;
+})();
+
+let CUR = 0, CAFE_AMT = 500;
+let READER_USER = JSON.parse(localStorage.getItem('_rdr_user')||'null');
+
+// ════════════════════════════════
+// SUPABASE
+// ════════════════════════════════
+async function sbInsert(table,data){
+  try{
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/${table}`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,
+        'Authorization':`Bearer ${SUPABASE_KEY}`,'Prefer':'return=minimal'},
+      body:JSON.stringify(data)
+    });
+    return r.ok;
+  }catch(e){return false;}
+}
+function trackChapter(id){
+  sbInsert('chapter_views',{chapter_id:id,session_id:SID,viewed_at:new Date().toISOString()});
+}
+async function saveEmail(email,source,amount){
+  if(!email||!email.includes('@'))return false;
+  return sbInsert('subscribers',{email:email.trim().toLowerCase(),source,session_id:SID,amount:amount||null,created_at:new Date().toISOString()});
+}
+
+// ════════════════════════════════
+// CONTENU DU LIVRE
+// ════════════════════════════════
+const BOOK = [
+  {id:'ch12', num:'Chapitre 12', title:'Les infractions du Livre VI', content:`
+<p style="font-family:var(--mono);font-size:.7rem;color:var(--g4);margin-bottom:1rem">Arts. 500-537 \u2014 Cybercriminalité et sanctions</p>
+<h3 style="font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--rd);margin:.8rem 0 .6rem;padding-left:.8rem;border-left:3px solid var(--r)">Fraude informatique (Art. 513)</h3>
+<p>Causer un préjudice patrimonial via un système numérique \u2014 prise d\u2019argent sans livraison, fausse boutique, escroquerie au paiement.</p>
+<div class="warn-blk"><p class="warn-ref">Peine \u2014 Article 513</p>
+<span class="peine">5 à 10 ans de prison \u2014 5 à 50 millions de FCFA</span></div>
+
+<h3 style="font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--rd);margin:1.2rem 0 .6rem;padding-left:.8rem;border-left:3px solid var(--r)">Tromperie et usurpation (Art. 515)</h3>
+<p>Se faire passer pour quelqu\u2019un d\u2019autre en ligne. Créer une fausse page au nom d\u2019une vraie boutique.</p>
+<div class="warn-blk"><p class="warn-ref">Peine \u2014 Article 515</p>
+<span class="peine">5 ans de prison \u2014 25 millions de FCFA</span></div>
+
+<h3 style="font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--rd);margin:1.2rem 0 .6rem;padding-left:.8rem;border-left:3px solid var(--r)">Détournement de fonds (Art. 516)</h3>
+<p>Recevoir des fonds pour un service et les utiliser à d\u2019autres fins. Acomptes sur commandes fictives.</p>
+<div class="warn-blk"><p class="warn-ref">Peine \u2014 Article 516</p>
+<span class="peine">10 ans de prison \u2014 100 millions de FCFA</span></div>
+
+<h3 style="font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--rd);margin:1.2rem 0 .6rem;padding-left:.8rem;border-left:3px solid var(--r)">Falsification (Art. 512)</h3>
+<p>Falsifier un document électronique \u2014 fausse facture, faux reçu MoMo, faux accusé de livraison.</p>
+<div class="warn-blk"><p class="warn-ref">Peine \u2014 Article 512</p>
+<span class="peine">3 à 7 ans de prison \u2014 3 à 30 millions de FCFA</span></div>
+
+<h3 style="font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--rd);margin:1.2rem 0 .6rem;padding-left:.8rem;border-left:3px solid var(--r)">Contrefaçon de marque (Art. 533)</h3>
+<p>Vendre des produits en imitant la marque d\u2019un autre \u2014 iPhone de contrefaçon présenté comme original, vêtements sous marque copiée.</p>
+<div class="warn-blk"><p class="warn-ref">Peine \u2014 Article 533</p>
+<span class="peine">3 mois à 2 ans de prison \u2014 500 000 à 10 millions de FCFA</span></div>
+
+<h3 style="font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--rd);margin:1.2rem 0 .6rem;padding-left:.8rem;border-left:3px solid var(--r)">Fraude à la carte bancaire (Art. 526)</h3>
+<p>Utiliser frauduleusement les données bancaires d\u2019un client. Pirater des comptes pour effectuer des transactions.</p>
+<div class="warn-blk"><p class="warn-ref">Peine \u2014 Article 526</p>
+<span class="peine">5 à 8 ans de prison \u2014 jusqu\u2019à 10 millions de FCFA</span></div>
+
+<div class="retenir"><p class="ret-lbl">À retenir \u2014 Chapitre 12</p>
+<p class="ret-item">Fraude informatique : 5-10 ans + 5-50 M FCFA (la plus fréquente)</p>
+<p class="ret-item">Détournement de fonds : jusqu\u2019à 10 ans + 100 M FCFA</p>
+<p class="ret-item">Contrefaçon : même les copies de téléphones tombent sous Art. 533</p>
+<p class="ret-item">Toutes ces infractions relèvent de la CRIET</p>
+</div>`},
+
+  {id:'ch13', num:'Chapitre 13', title:'Quand tu es la victime', content:`
+<p>Le Code du Numérique protège aussi les vendeurs honnêtes. Si quelqu\u2019un se sert de ta réputation ou de tes données sans autorisation, tu as des recours.</p>
+
+<h3 style="font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--jd);margin:.8rem 0 .6rem;padding-left:.8rem;border-left:3px solid var(--j)">Fausse preuve de paiement MoMo</h3>
+<div class="ex-blk"><p class="ex-ref">Cas concret \u2014 Akossua à Cotonou</p>
+<p>Akossua vend des perruques. Un client lui envoie une capture d\u2019écran d\u2019un virement MoMo \u2014 mais l\u2019argent n\u2019arrive jamais. C\u2019est une fausse capture. Il a pris sa perruque et est parti.</p>
+<p><strong>Infraction :</strong> Falsification (Art. 512) + Fraude informatique (Art. 513). Porter plainte à la CRIET avec la capture et l\u2019historique de conversation.</p></div>
+
+<h3 style="font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--jd);margin:1.2rem 0 .6rem;padding-left:.8rem;border-left:3px solid var(--j)">Fausse page à ton nom</h3>
+<p>Quelqu\u2019un crée une page Facebook en imitant ta boutique, prend des commandes et encaisse l\u2019argent.</p>
+<p><strong>Infraction :</strong> Usurpation d\u2019identité numérique (Art. 515 : 5 ans + 25 M FCFA). Signaler à Facebook, porter plainte à la CRIET, prévenir ta clientèle.</p>
+
+<h3 style="font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--jd);margin:1.2rem 0 .6rem;padding-left:.8rem;border-left:3px solid var(--j)">Piratage de ton compte WhatsApp</h3>
+<p>Ton WhatsApp est piraté et utilisé pour escroquer tes clients. Les messages partent en ton nom, l\u2019argent va chez le pirate.</p>
+<p><strong>Infraction :</strong> Accès frauduleux à un système informatique (Art. 500). Porter plainte immédiatement. Prévenir tous tes contacts. Récupérer ton compte via WhatsApp.</p>
+
+<div class="retenir"><p class="ret-lbl">À retenir \u2014 Chapitre 13</p>
+<p class="ret-item">Fausse preuve MoMo = falsification + fraude informatique (Art. 512 + 513)</p>
+<p class="ret-item">Fausse page à ton nom = usurpation d\u2019identité numérique (Art. 515)</p>
+<p class="ret-item">Toujours documenter avant de porter plainte : captures, dates, preuves</p>
+<p class="ret-item">La CRIET est compétente pour toutes ces infractions</p>
+</div>`},
+
+  {id:'ch14', num:'Chapitre 14', title:'Tableau complet des sanctions', content:`
+<p>Ce tableau récapitule toutes les infractions et peines du Livre VI pertinentes pour les vendeurs en ligne.</p>
+<div class="auth-grid">
+<div class="auth-card auth-r"><p class="auth-name" style="color:var(--rd)">Art. 500</p><p class="auth-full">Accès frauduleux à un système informatique</p><p class="auth-role">1 à 3 ans \u00b7 1 à 5 M FCFA</p></div>
+<div class="auth-card auth-r"><p class="auth-name" style="color:var(--rd)">Art. 512</p><p class="auth-full">Falsification de documents électroniques</p><p class="auth-role">3 à 7 ans \u00b7 3 à 30 M FCFA</p></div>
+<div class="auth-card auth-r"><p class="auth-name" style="color:var(--rd)">Art. 513</p><p class="auth-full">Fraude informatique</p><p class="auth-role">5 à 10 ans \u00b7 5 à 50 M FCFA</p></div>
+<div class="auth-card auth-r"><p class="auth-name" style="color:var(--rd)">Art. 515</p><p class="auth-full">Tromperie et usurpation d\u2019identité</p><p class="auth-role">5 ans \u00b7 25 M FCFA</p></div>
+<div class="auth-card auth-r"><p class="auth-name" style="color:var(--rd)">Art. 516</p><p class="auth-full">Détournement de fonds</p><p class="auth-role">10 ans \u00b7 100 M FCFA</p></div>
+<div class="auth-card auth-r"><p class="auth-name" style="color:var(--rd)">Art. 526</p><p class="auth-full">Fraude à la carte bancaire</p><p class="auth-role">5 à 8 ans \u00b7 10 M FCFA</p></div>
+<div class="auth-card auth-r"><p class="auth-name" style="color:var(--rd)">Art. 533</p><p class="auth-full">Contrefaçon de marque</p><p class="auth-role">3 mois à 2 ans \u00b7 500K à 10 M FCFA</p></div>
+<div class="auth-card auth-j"><p class="auth-name" style="color:var(--jd)">Art. 455</p><p class="auth-full">Sanction administrative APDP</p><p class="auth-role">Jusqu\u2019à 50 M FCFA</p></div>
+<div class="auth-card auth-j"><p class="auth-name" style="color:var(--jd)">Art. 461</p><p class="auth-full">Sanction pénale données personnelles</p><p class="auth-role">6 mois à 10 ans \u00b7 10 à 50 M FCFA</p></div>
+</div>
+<div class="retenir"><p class="ret-lbl">À retenir \u2014 Chapitre 14</p>
+<p class="ret-item">Les peines les plus lourdes : fraude informatique et détournement de fonds</p>
+<p class="ret-item">Les données personnelles ont leur régime propre : administratif ET pénal</p>
+<p class="ret-item">La contrefaçon de marque est sous-estimée dans le e-commerce béninois</p>
+<p class="ret-item">Toutes ces infractions relèvent de la CRIET</p>
+</div>`}
+];
+
+// ════════════════════════════════
+// ROUTING
+// ════════════════════════════════
+function showView(n){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+n).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goLanding(){showView('landing');syncBN('landing')}
+
+function startReading(){
+  if(READER_USER){goToReader();return;}
+  document.getElementById('welcome-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function goToReader(){
+  closeWelcome();
+  buildTOC();loadChapter(0);
+  showView('reader');syncBN('reader');
+}
+
+// ════════════════════════════════
+// MODAL BIENVENUE
+// ════════════════════════════════
+function closeWelcome(){document.getElementById('welcome-modal').classList.remove('open');document.body.style.overflow=''}
+async function connectReader(){
+  const email=document.getElementById('welcome-email').value.trim();
+  const name=document.getElementById('welcome-name').value.trim();
+  const btn=document.getElementById('btn-welcome-connect');
+  if(!email||!email.includes('@')){document.getElementById('welcome-err').textContent='Email invalide.';return;}
+  btn.textContent='Connexion…';btn.disabled=true;
+  await saveEmail(email,'reader',null);
+  READER_USER={email,name:name||email.split('@')[0]};
+  localStorage.setItem('_rdr_user',JSON.stringify(READER_USER));
+  updateNavUser();goToReader();
+}
+function skipConnect(){closeWelcome();buildTOC();loadChapter(0);showView('reader');syncBN('reader')}
+
+function updateNavUser(){
+  const el=document.getElementById('nav-user-area');
+  if(READER_USER){
+    const n=READER_USER.name||READER_USER.email.split('@')[0];
+    el.innerHTML=`<span style="font-family:var(--mono);font-size:.7rem;color:var(--v)">${esc(n)}</span>
+      <button onclick="logoutReader()" style="font-size:.7rem;color:var(--g5);background:none;border:none;cursor:pointer;font-family:var(--body)">Déconnexion</button>`;
+  }else{
+    el.innerHTML=`<button onclick="startReading()" style="font-size:.78rem;color:var(--v);background:none;border:none;cursor:pointer;font-family:var(--body);font-weight:600">Se connecter</button>`;
+  }
+}
+function logoutReader(){READER_USER=null;localStorage.removeItem('_rdr_user');updateNavUser();showToast('Déconnecté.')}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+// ════════════════════════════════
+// READER
+// ════════════════════════════════
+function buildTOC(){
+  const el=document.getElementById('toc-list');el.innerHTML='';
+  BOOK.forEach((ch,i)=>{
+    const b=document.createElement('button');
+    b.className='toc-btn'+(i===CUR?' active':'');
+    b.innerHTML=`<span class="toc-n">${ch.num}</span>${ch.title}`;
+    b.onclick=()=>loadChapter(i);
+    el.appendChild(b);
+  });
+  const su=document.getElementById('sb-user');
+  if(su&&READER_USER){su.innerHTML=`<span style="font-size:.7rem;font-family:var(--mono);color:var(--v)">${esc(READER_USER.name||READER_USER.email.split('@')[0])}</span>`}
+}
+
+function loadChapter(idx){
+  CUR=idx;
+  const ch=BOOK[idx];
+  const showCafe=idx>0;
+  const isLast=idx===BOOK.length-1;
+
+  const cafeWidget=`<div class="w-cafe">
+    <div class="wt"><h4>Ce guide vous apporte de la valeur ?</h4>
+    <p>Il est gratuit par choix. Un café de soutien, même symbolique, aide vraiment AfriLire à poursuivre ce travail.</p></div>
+    <div class="wa">
+      <button class="btn btn-cafe btn-sm" onclick="openCafeModal()">Offrir un café</button>
+      <button class="btn btn-amber btn-sm" onclick="openDlModal()">PDF — 900 XOF</button>
+    </div></div>`;
+
+  const dlWidget=`<div class="w-dl">
+    <div class="wt"><h4>Vous avez lu tout le Tome 4 !</h4>
+    <p>Téléchargez le PDF complet pour le garder hors connexion — 900 XOF seulement.</p></div>
+    <button class="btn btn-amber btn-sm" onclick="openDlModal()">Télécharger</button>
+    </div>
+    <div class="w-cafe" style="margin-top:.7rem">
+    <div class="wt"><h4>Merci d'avoir lu jusqu'ici</h4>
+    <p>Si ce tome vous a apporté quelque chose, offrez un café à AfriLire.</p></div>
+    <button class="btn btn-cafe btn-sm" onclick="openCafeModal()">Offrir un café</button>
+    </div>`;
+
+  const teaser=isLast?`<div style="background:var(--vl);border:1px solid rgba(29,158,117,.2);border-radius:4px;padding:1rem 1.1rem;margin-top:1.4rem">
+    <p style="font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--vd);margin-bottom:.35rem">À suivre — Tome 5</p>
+    <p style="font-family:var(--serif);font-size:.96rem;font-weight:700;color:var(--ink);margin-bottom:.3rem">Se mettre en règle</p>
+    <p style="font-size:.8rem;color:var(--g5);line-height:1.6;margin-bottom:.6rem">La checklist en 10 étapes pour être en règle dès aujourd’hui. Les modèles complets de CGV, politique de confidentialité et facture. La formalisation de votre activité. Les ressources officielles du Bénin.</p>
+    <button class="btn btn-primary btn-sm" onclick="window.location.href='https://lib-pc.github.io/tome5'">Lire le Tome 5 — Gratuit</button>
+    </div>`:'';
+
+  const userLine=READER_USER
+    ?`<p style="font-size:.68rem;font-family:var(--mono);color:var(--g4);text-align:center;margin-top:1.8rem;border-top:1px dashed var(--g2);padding-top:.65rem">Lecture de ${esc(READER_USER.email)} · © 2026 AfriLire — Vendre en ligne au Bénin</p>`
+    :`<p style="font-size:.68rem;font-family:var(--mono);color:var(--g4);text-align:center;margin-top:1.8rem;border-top:1px dashed var(--g2);padding-top:.65rem">© 2026 AfriLire — Vendre en ligne au Bénin sans se faire arrêter · Tous droits réservés</p>`;
+
+  document.getElementById('ch-content').innerHTML=`
+    <p class="r-eyebrow">${ch.num}</p>
+    <h1 class="r-title">${ch.title}</h1>
+    <div class="r-div"></div>
+    <div class="r-body">${ch.content}${showCafe?cafeWidget:''}${isLast?dlWidget:''}${teaser}${userLine}</div>`;
+
+  const prev=idx>0, next=idx<BOOK.length-1;
+  document.getElementById('r-nav').innerHTML=`
+    ${prev?`<button class="btn btn-ghost btn-sm" onclick="loadChapter(${idx-1})">&#8592; ${BOOK[idx-1].num}</button>`:'<span></span>'}
+    <span style="font-family:var(--mono);font-size:.6rem;color:var(--g4)">${idx+1} / ${BOOK.length}</span>
+    ${next?`<button class="btn btn-primary btn-sm" onclick="loadChapter(${idx+1})">${BOOK[idx+1].num} &#8594;</button>`:`<button class="btn btn-cafe btn-sm" onclick="openCafeModal()">Soutenir AfriLire</button>`}`;
+
+  document.querySelectorAll('.toc-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  document.getElementById('prog').style.width=((idx+1)/BOOK.length*100)+'%';
+  document.getElementById('reading').scrollTo({top:0,behavior:'smooth'});
+  trackChapter(ch.id);
+}
+
+// ════════════════════════════════
+// MODALS CAFÉ + DOWNLOAD
+// ════════════════════════════════
+function openCafeModal(){document.getElementById('cafe-modal').classList.add('open');document.body.style.overflow='hidden'}
+function closeCafeModal(){document.getElementById('cafe-modal').classList.remove('open');document.body.style.overflow=''}
+function openDlModal(){document.getElementById('dl-modal').classList.add('open');document.body.style.overflow='hidden'}
+function closeDlModal(){document.getElementById('dl-modal').classList.remove('open');document.body.style.overflow=''}
+
+function selectAmt(el,a){CAFE_AMT=a;document.querySelectorAll('.c-amt').forEach(e=>e.classList.remove('sel'));el.classList.add('sel')}
+function selectModalAmt(el,a){
+  CAFE_AMT=a;
+  document.querySelectorAll('.cb').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  showToast(`${a.toLocaleString('fr')} XOF sélectionnés`);
+}
+
+async function handleCafeClick(){
+  const btn=document.getElementById('btn-cafe-selar');
+  const email=document.getElementById('cafe-email')?.value?.trim();
+  btn.style.pointerEvents='none';
+  btn.innerHTML='<span style="display:flex;align-items:center;gap:.5rem"><span style="width:14px;height:14px;border:2px solid rgba(0,0,0,.12);border-top-color:#f97316;border-radius:50%;animation:spin .7s linear infinite;display:inline-block"></span>Redirection en cours…</span>';
+  if(email)await saveEmail(email,'cafe',CAFE_AMT);
+  setTimeout(()=>{
+    const url=SELAR.cafe[CAFE_AMT]||SELAR.cafe[500];
+    window.open(url,'_blank');
+    btn.style.pointerEvents='auto';
+    btn.innerHTML='<div class="pay-ic" style="background:#f97316">XOF</div><div style="flex:1"><div class="pay-nm">Payer via Selar</div><div class="pay-dc">MTN MoMo · Moov · Wave · Orange Money · Carte</div></div><svg style="margin-left:auto;flex-shrink:0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--v)" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+    if(email)showToast('Email enregistré ✓ Merci');
+    closeCafeModal();
+  },600);
+}
+
+async function handleDlClick(){
+  const btn=document.getElementById('btn-dl-selar');
+  btn.style.pointerEvents='none';
+  btn.innerHTML='<span style="display:flex;align-items:center;gap:.5rem"><span style="width:14px;height:14px;border:2px solid rgba(0,0,0,.12);border-top-color:#f97316;border-radius:50%;animation:spin .7s linear infinite;display:inline-block"></span>Redirection en cours…</span>';
+  setTimeout(()=>{
+    window.open(SELAR.download,'_blank');
+    btn.style.pointerEvents='auto';
+    btn.innerHTML='<div class="pay-ic" style="background:#f97316">XOF</div><div style="flex:1"><div class="pay-nm">Selar.co — 900 XOF</div><div class="pay-dc">MTN MoMo · Moov · Wave · Orange Money · Carte</div></div><svg style="margin-left:auto;flex-shrink:0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--v)" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+    closeDlModal();
+    showToast('Redirection vers Selar…');
+  },600);
+}
+
+// ════════════════════════════════
+// GATE EMAIL
+// ════════════════════════════════
+function showGate(){
+  if(localStorage.getItem('_rdr_user')){skipGate();return;}
+  const g=document.getElementById('reader-gate');
+  if(g){g.style.display='flex';document.body.style.overflow='hidden';}
+  else{skipGate();}
+}
+async function submitGate(){
+  const email=(document.getElementById('gate-email')||{}).value||'';
+  const clean=email.trim().toLowerCase();
+  if(clean&&clean.includes('@')){
+    localStorage.setItem('_rdr_user',JSON.stringify({email:clean,name:clean.split('@')[0]}));
+    READER_USER=JSON.parse(localStorage.getItem('_rdr_user'));
+    updateNavUser();
+    await saveEmail(clean,'gate',null);
+    showToast('Bienvenue ! Bonne lecture.');
+  }
+  skipGate();
+}
+function skipGate(){
+  const g=document.getElementById('reader-gate');
+  if(g){g.style.display='none';document.body.style.overflow='';}
+  buildTOC();loadChapter(0);showView('reader');syncBN('reader');
+}
+
+// ════════════════════════════════
+// TOAST
+// ════════════════════════════════
+let _t;
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(_t);_t=setTimeout(()=>t.classList.remove('show'),3000)}
+
+// ════════════════════════════════
+// BOTTOM NAV
+// ════════════════════════════════
+function bottomNav(action){
+  if(action==='landing'){showView('landing');syncBN('landing')}
+  else if(action==='read'){startReading();}
+  else if(action==='support'){openCafeModal();}
+}
+function syncBN(view){
+  document.querySelectorAll('.bn-btn').forEach(b=>b.classList.remove('active-bn'));
+  if(view==='landing')document.getElementById('bn-home')?.classList.add('active-bn');
+  else if(view==='reader')document.getElementById('bn-read')?.classList.add('active-bn');
+}
+
+// ════════════════════════════════
+// SCROLL + REVEAL
+// ════════════════════════════════
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+});
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// ════════════════════════════════
+// SÉCURITÉ DRM
+// ════════════════════════════════
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeCafeModal();closeDlModal();closeWelcome();}
+  if((e.ctrlKey||e.metaKey)&&e.key==='p')e.preventDefault();
+});
+document.addEventListener('contextmenu',e=>{
+  if(document.getElementById('view-reader').classList.contains('active'))e.preventDefault();
+});
+
+// ════════════════════════════════
+// INIT
+// ════════════════════════════════
+updateNavUser();
+showView('landing');
+syncBN('landing');
+</script>
+</body>
+</html>
